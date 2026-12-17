@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Easy Grader widget | EasyGrader</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://easygrader.site/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#000;background:#fff}
+.w{border:1px solid #d6dce6;border-top:5px solid #0b2545;border-radius:10px;padding:14px;max-width:520px}
+h1{font-size:1.15rem;margin:0 0 10px;color:#0b2545}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-weight:600;font-size:.85rem;margin-bottom:3px}
+input,select{font:inherit;width:100%;background:#fff;color:#000;padding:8px 10px;border:1.5px solid #9fb0c8;border-radius:8px;min-width:0}
+.st{display:flex}.st input{border-radius:0;text-align:center}
+.st button{width:42px;font-size:1.2rem;border:1.5px solid #9fb0c8;background:#f3f6fb;color:#0b2545;cursor:pointer}
+.st button:first-child{border-radius:8px 0 0 8px;border-right:0}.st button:last-child{border-radius:0 8px 8px 0;border-left:0}
+.res{background:#0b2545;color:#fff;border-radius:10px;padding:12px 14px;margin:12px 0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.k{font-size:.72rem;text-transform:uppercase;letter-spacing:.5px;color:#c9d6ea}.v{font-size:1.9rem;font-weight:800;line-height:1.15}
+.sc{max-height:230px;overflow:auto;border:1px solid #d6dce6;border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{border-bottom:1px solid #d6dce6;padding:5px 8px;text-align:left}
+th{background:#0b2545;color:#fff;position:sticky;top:0}tr.hl td{background:#dbe7f7;font-weight:700}
+.cr{font-size:.8rem;margin:10px 0 0;color:#333}.cr a{color:#1d4e89;font-weight:600}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>Easy Grader</h1>
+<div class="row">
+<div><label for="q">Questions</label><input id="q" type="number" min="1" max="500" value="20" inputmode="numeric"></div>
+<div><label for="w">Number wrong</label><div class="st"><button type="button" id="m" aria-label="One fewer wrong">−</button><input id="w" type="number" min="0" step="0.5" value="0" inputmode="decimal"><button type="button" id="p" aria-label="One more wrong">+</button></div></div>
+</div>
+<div class="row" style="margin-top:8px">
+<div><label for="s">Scale</label><select id="s"><option value="std">10-point (A 90)</option><option value="pm">Plus/minus</option><option value="seven">7-point (A 93)</option></select></div>
+<div><label for="h">Misses</label><select id="h"><option value="1">Whole points</option><option value="0.5">Half points</option></select></div>
+</div>
+<div class="res" aria-live="polite"><div><div class="k">Score</div><div class="v" id="pc">100%</div></div><div><div class="k">Grade</div><div class="v" id="lt">A</div></div></div>
+<div class="sc"><table><thead><tr><th>Wrong</th><th>Percent</th><th>Grade</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="cr">Free <a href="https://easygrader.site/" target="_blank" rel="noopener">Easy Grader by EasyGrader.site</a>: printable charts, half points, bonus and whole-class grading.</p>
+</div>
+<script>
+{
+const S={std:[["A",90],["B",80],["C",70],["D",60],["F",0]],pm:[["A+",97],["A",93],["A-",90],["B+",87],["B",83],["B-",80],["C+",77],["C",73],["C-",70],["D+",67],["D",63],["D-",60],["F",0]],seven:[["A",93],["B",85],["C",77],["D",70],["F",0]]};
+const $=id=>document.getElementById(id);
+const L=(p,k)=>{for(const c of S[k])if(p>=c[1]-1e-9)return c[0];return "F"};
+const f=n=>(+n.toFixed(1)).toString();
+function calc(){const Q=Math.max(1,Math.min(500,+$("q").value||1)),st=+$("h").value,W=Math.min(Q,Math.max(0,+$("w").value||0)),k=$("s").value;
+ const p=(Q-W)/Q*100;$("pc").textContent=f(p)+"%";$("lt").textContent=L(p,k);
+ let h="";for(let i=0;i<=Math.round(Q/st);i++){const x=i*st,pp=(Q-x)/Q*100;h+="<tr"+(Math.abs(x-W)<1e-9?' class="hl"':"")+"><td>"+x+"</td><td>"+f(pp)+"%</td><td>"+L(pp,k)+"</td></tr>"}
+ $("tb").innerHTML=h;$("w").step=st}
+$("p").onclick=()=>{$("w").value=Math.min(+$("q").value,(+$("w").value||0)+(+$("h").value));calc()};
+$("m").onclick=()=>{$("w").value=Math.max(0,(+$("w").value||0)-(+$("h").value));calc()};
+["q","w","s","h"].forEach(id=>$(id).addEventListener("input",calc));
+calc();
+}
+</script>
+</body>
+</html>

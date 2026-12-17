@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://easygrader.site/sitemap.xml
