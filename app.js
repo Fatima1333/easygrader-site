@@ -128,13 +128,19 @@ tools.easygrader=function(root){
   var paperNo=0;
   $("#eg-tap",root).addEventListener("click",function(){$("#eg-plus",root).click();if(navigator.vibrate){try{navigator.vibrate(15)}catch(e){}}});
   $("#eg-undo",root).addEventListener("click",function(){$("#eg-minus",root).click()});
-  $("#eg-save",root).addEventListener("click",function(){
-    var cur=num(w)||0;paperNo++;
-    var lines=cin.value.replace(/\s+$/,"");var count=lines?lines.split(/\n/).length:0;
-    cin.value=(lines?lines+"\n":"")+"Paper "+(count+1)+" "+fmt(cur,2);
-    $("#eg-class",root).open=true;classCalc();w.value=0;calc();
-    $("#eg-tap-msg",root).textContent="Saved paper "+(count+1)+" ("+fmt(cur,2)+" wrong) to the class list below. Counter reset to 0.";
-  });
+  $("#eg-save",root).addEventListener("click",function(){saveStudent("",$("#eg-tap-msg",root),"Paper")});
+
+  /* save & next student */
+  function saveStudent(name,msgEl,label){
+    var cur=num(w)||0;var lines=cin.value.replace(/\s+$/,"");var count=lines?lines.split(/\n/).length:0;
+    var nm=(name||"").replace(/[\d.,;\t]+$/,"").trim()||(label+" "+(count+1));
+    cin.value=(lines?lines+"\n":"")+nm+" "+fmt(cur,2);
+    classCalc();var C=root._ctx,pc=C.pct(cur);
+    msgEl.textContent="Saved "+nm+": "+fmt(pc,C.D)+"% ("+letter(pc,C.key)+"). "+(count+1)+" saved so far in “Grade a whole class” below.";
+    w.value=0;calc();
+  }
+  $("#eg-next-student",root).addEventListener("click",function(){var s=$("#eg-student",root);saveStudent(s.value,$("#eg-ns-msg",root),"Student");s.value="";w.focus();w.select&&w.select()});
+  $("#eg-student",root).addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();$("#eg-next-student",root).click()}});
 
   /* questions worth different points */
   var mixedOn=false,mixCont=$("#eg-mixed",root);
@@ -186,17 +192,33 @@ tools.easygrader=function(root){
       var m=line.match(/^(.*?)[\s,;\t]*(-?\d+(?:[.,]\d+)?)$/);if(!m)return;
       var wr=parseFloat(m[2].replace(",","."));if(isNaN(wr)||wr<0)return;wr=Math.min(wr,C.Q);
       var pc=C.pct(wr);list.push({name:m[1].replace(/[,;\t]+$/,"").trim(),w:wr,p:pc,l:letter(pc,C.key)})});
+    /* curve */
+    var cm=$("#ec-curve",root).value,amt=num($("#ec-amt",root)),cap=$("#ec-cap",root).checked;
+    $("#ec-amt-wrap",root).hidden=!(cm==="flat"||cm==="target");
+    $("#ec-amt-label",root).textContent=cm==="target"?"Target average (%)":"Points to add";
+    if(list.length&&cm!=="none"){
+      var raw=list.map(function(x){return x.p}),mx=Math.max.apply(null,raw),mean0=raw.reduce(function(a,b){return a+b},0)/raw.length,f;
+      if(cm==="flat")f=function(v){return v+(isNaN(amt)?0:amt)};
+      else if(cm==="top")f=function(v){return mx>0?v*100/mx:v};
+      else if(cm==="sqrt")f=function(v){return Math.sqrt(Math.max(0,v))*10};
+      else f=function(v){return v+Math.max(0,(isNaN(amt)?75:amt)-mean0)};
+      list.forEach(function(x){x.orig=x.p;var c=f(x.p);if(cap)c=Math.min(100,c);x.p=Math.max(x.p,c);x.l=letter(x.p,C.key)});
+    }
+    var curved=cm!=="none";
+    $("#ec-table thead tr",root).innerHTML="<th>#</th><th>Student</th><th>Wrong</th>"+(curved?"<th>Before curve</th><th>Curved</th>":"<th>Percent</th>")+"<th>Letter</th>";
     var has=list.length>0;["#eg-class-sum","#ec-btns","#ec-wrap"].forEach(function(id){$(id,root).hidden=!has});
     if(!has){$("#ec-dist",root).textContent="";root._class=null;return}
     var ps=list.map(function(x){return x.p}),n=ps.length,mean=ps.reduce(function(a,b){return a+b},0)/n,s2=ps.slice().sort(function(a,b){return a-b}),med=n%2?s2[(n-1)/2]:(s2[n/2-1]+s2[n/2])/2;
     $("#ec-n",root).textContent=n;$("#ec-mean",root).textContent=fmt(mean,C.D)+"% ("+letter(mean,C.key)+")";$("#ec-med",root).textContent=fmt(med,C.D)+"%";$("#ec-hl",root).textContent=fmt(s2[n-1],0)+" / "+fmt(s2[0],0);
     var cnt={};getScale(C.key).forEach(function(c){cnt[c[0]]=0});list.forEach(function(x){cnt[x.l]++});
     $("#ec-dist",root).textContent="Grade spread: "+Object.keys(cnt).map(function(k){return k+": "+cnt[k]}).join(" · ");
-    $("#ec-table tbody",root).innerHTML=list.map(function(x,i){return "<tr><td>"+(i+1)+"</td><td>"+esc(x.name||"–")+"</td><td>"+fmt(x.w,2)+"</td><td>"+fmt(x.p,C.D)+"%</td><td>"+esc(x.l)+"</td></tr>"}).join("");
+    $("#ec-table tbody",root).innerHTML=list.map(function(x,i){return "<tr><td>"+(i+1)+"</td><td>"+esc(x.name||"–")+"</td><td>"+fmt(x.w,2)+"</td>"+(curved?"<td>"+fmt(x.orig,C.D)+"%</td>":"")+"<td>"+fmt(x.p,C.D)+"%</td><td>"+esc(x.l)+"</td></tr>"}).join("");
     root._class=list;
   }
-  function classTable(sep){return ["Student","Wrong","Percent","Letter"].join(sep)+"\n"+(root._class||[]).map(function(x,i){return [(x.name||"Student "+(i+1)).replace(/[,\t]/g," "),x.w,fmt(x.p,root._ctx.D),x.l].join(sep)}).join("\n")}
+  function classTable(sep){var cv=(root._class||[]).some(function(x){return x.orig!=null});return ["Student","Wrong"].concat(cv?["Before curve","Curved"]:["Percent"]).concat(["Letter"]).join(sep)+"\n"+(root._class||[]).map(function(x,i){return [(x.name||"Student "+(i+1)).replace(/[,\t]/g," "),x.w].concat(cv?[fmt(x.orig,root._ctx.D),fmt(x.p,root._ctx.D)]:[fmt(x.p,root._ctx.D)]).concat([x.l]).join(sep)}).join("\n")}
   cin.addEventListener("input",classCalc);
+  $("#ec-curve",root).addEventListener("change",function(){var a=$("#ec-amt",root),m=this.value,v=num(a);if(m==="target"&&!(v>=40))a.value=75;if(m==="flat"&&!(v<=30))a.value=5});
+  ["#ec-curve","#ec-amt","#ec-cap"].forEach(function(id){$(id,root).addEventListener("input",classCalc);$(id,root).addEventListener("change",classCalc)});
   $("#ec-copy",root).addEventListener("click",function(e){copyText(classTable("\t"),e.target)});
   $("#ec-csv",root).addEventListener("click",function(){download("class-grades.csv",classTable(","))});
   $("#eg-csv",root).addEventListener("click",function(){var t="Wrong,Correct,Percent,Letter\n"+root._rows.map(function(r){return r.join(",")}).join("\n");download("grading-chart-"+num(q)+"-questions.csv",t)});

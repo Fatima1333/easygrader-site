@@ -269,3 +269,14 @@ body.big .tap{min-height:150px}body.big .tap-k{font-size:1.5rem}
 .eg .btns{margin:12px 0 4px}
 html.dark .eg-h{color:#cfe0ff}
 @media(max-width:600px){.eg .row{gap:10px}.hero-home + main .tool{padding:18px}}
+
+/* ---------- save & next, trust notes ---------- */
+.eg-next-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:0 0 4px}
+.eg-saved-msg{text-align:center;min-height:1.4em;margin:2px 0 12px;color:var(--ok)}
+html.dark .eg-saved-msg{color:#7fd6a6}
+.trust{list-style:none;padding:12px 14px;margin:16px 0 0;background:var(--soft);border-radius:8px;font-size:.92rem;display:grid;gap:6px}
+.trust li{color:var(--muted)}.trust strong{color:var(--ink)}
+.curve-row{margin:10px 0 6px}
+@media(max-width:600px){.eg-next-row{grid-template-columns:1fr}}
+.grid>div{min-width:0}
+@media(max-width:600px){table{font-size:.85rem}th,td{padding:6px 7px}}
