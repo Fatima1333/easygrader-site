@@ -280,3 +280,45 @@ html.dark .eg-saved-msg{color:#7fd6a6}
 @media(max-width:600px){.eg-next-row{grid-template-columns:1fr}}
 .grid>div{min-width:0}
 @media(max-width:600px){table{font-size:.85rem}th,td{padding:6px 7px}}
+
+/* =========== Color theme: deep teal, bright blue, mint =========== */
+:root{--navy:#0b3c49;--navy-2:#0e4f5f;--navy-3:#0070d2;--mint:#1de9b6;--mint-2:#12cf9e;--blue:#0080ff;--line:#d9e3e7;--soft:#eef4f6;--ok:#0a7a5a}
+body{color:#0b3c49}
+a{color:#0070d2}a:hover{color:#0b3c49}
+.site-head{background:#fff;color:#0b3c49;box-shadow:0 1px 0 #e3ecef;border-top:6px solid transparent;border-image:linear-gradient(90deg,#005eb8,#0094ff) 1}
+.logo,.logo:hover{color:#0b3c49}
+.logo-mark{background:linear-gradient(135deg,#0080ff,#1de9b6);color:#fff}
+.nav a{color:#0b3c49}
+.nav a:hover,.nav a[aria-current=page]{background:#e6f2ff;color:#0060c0}
+.menu-btn,.theme-btn{color:#0b3c49;border-color:#0b3c49}
+.theme-btn:hover{background:#e6f2ff}
+@media(max-width:860px){.nav{background:#fff;box-shadow:0 8px 16px rgba(11,60,73,.12)}}
+.hero{background:linear-gradient(120deg,#e9f0f3 0%,#f5f8fa 60%,#e6f7f1 100%);color:#0b3c49}
+.hero p{color:#1d5463}.crumbs{color:#3f6b77}.crumbs a{color:#0070d2}
+.btn{background:var(--mint);color:#0b3c49;border-radius:999px;font-weight:700}
+.btn:hover{background:var(--mint-2);color:#0b3c49}
+.btn.ghost{background:#fff;color:#0b3c49;border:1.5px solid #0b3c49}
+.btn.ghost:hover{background:#eef4f6}
+.tool{border-top-color:var(--blue)}
+.result{background:#0b3c49}
+.result .k{color:#a9e9d8}
+th{background:#0b3c49}
+tr.hl td{background:#d7f8ee}
+.tap{background:#0080ff}.tap:active{background:#0060c0}
+.tabs button{border-color:#0b3c49;color:#0b3c49}.tabs button[aria-selected=true]{background:#0b3c49;color:#fff}
+.cards a{border-top-color:var(--mint)}
+.content h2,.eg-h,aside h3,.faq summary,details.panel summary{color:#0b3c49}
+.site-foot{background:#0b3c49;color:#d4e6eb}
+.copy{border-top-color:#1d5463}
+.hist div{background:#0080ff}
+input:focus,select:focus,textarea:focus{outline-color:rgba(0,128,255,.3);border-color:#0080ff}
+html.dark .site-head{background:#0a1d24;color:#e6f2f5}
+html.dark .logo,html.dark .nav a{color:#e6f2f5}
+html.dark .nav a:hover,html.dark .nav a[aria-current=page]{background:#123845;color:#7fdcff}
+html.dark .menu-btn,html.dark .theme-btn{color:#e6f2f5;border-color:#e6f2f5}
+html.dark .hero{background:linear-gradient(120deg,#0b2a33,#0d3440);color:#e6f2f5}
+html.dark .hero p,html.dark .crumbs{color:#b8d4dc}
+html.dark body{background:#071419}
+html.dark .result{background:#0e4f5f}
+html.dark tr.hl td{background:#12695a}
+html.dark .btn.ghost{color:#c8fff0;border-color:#1de9b6}
