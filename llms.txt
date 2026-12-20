@@ -1,0 +1,35 @@
+# EasyGrader (easygrader.site)
+
+> EasyGrader is a free online Easy Grader (EZ Grader) for teachers. Enter the number of questions and the number wrong to get the percent and letter grade. It runs in the browser, needs no account, and never uploads scores. Built by Sheena. Contact: easygraderssite@gmail.com.
+
+Key facts:
+- Test grade formula: percent = (questions - number wrong + bonus) / questions x 100. Example: 21 correct out of 25 = 84%, a B.
+- Standard US 10-point scale: A 90%+, B 80%+, C 70%+, D 60%+, F below 60%.
+- Plus/minus scale: A+ 97, A 93, A- 90, B+ 87, B 83, B- 80, C+ 77, C 73, C- 70, D+ 67, D 63, D- 60.
+- 7-point scale: A 93, B 85, C 77, D 70.
+- Percentages are not rounded unless the user turns rounding on (89.5% rounds to 90%).
+
+## Tools
+- [Easy Grader](https://easygrader.site/): grading calculator for teachers with half points, bonus, plus/minus and custom scales, whole-class grading, curves and printable charts
+- [Final grade calculator](https://easygrader.site/final-grade-calculator/): the score needed on a final exam
+- [Weighted grade calculator](https://easygrader.site/weighted-grade-calculator/): course grade from weighted categories
+
+## Guides
+- [How to calculate a test grade](https://easygrader.site/how-we-calculate/)
+- [Grading scales explained](https://easygrader.site/grading-scale/): 10-point, 7-point and plus/minus
+- [Grading FAQ](https://easygrader.site/faq/)
+- [How to use the Easy Grader](https://easygrader.site/how-to-use/)
+
+## Grading charts
+- [Grading scale for 5 questions](https://easygrader.site/grading-scale/5-questions/): percent and letter grade for every number wrong
+- [Grading scale for 10 questions](https://easygrader.site/grading-scale/10-questions/): percent and letter grade for every number wrong
+- [Grading scale for 15 questions](https://easygrader.site/grading-scale/15-questions/): percent and letter grade for every number wrong
+- [Grading scale for 20 questions](https://easygrader.site/grading-scale/20-questions/): percent and letter grade for every number wrong
+- [Grading scale for 25 questions](https://easygrader.site/grading-scale/25-questions/): percent and letter grade for every number wrong
+- [Grading scale for 30 questions](https://easygrader.site/grading-scale/30-questions/): percent and letter grade for every number wrong
+- [Grading scale for 35 questions](https://easygrader.site/grading-scale/35-questions/): percent and letter grade for every number wrong
+- [Grading scale for 40 questions](https://easygrader.site/grading-scale/40-questions/): percent and letter grade for every number wrong
+- [Grading scale for 45 questions](https://easygrader.site/grading-scale/45-questions/): percent and letter grade for every number wrong
+- [Grading scale for 50 questions](https://easygrader.site/grading-scale/50-questions/): percent and letter grade for every number wrong
+- [Grading scale for 75 questions](https://easygrader.site/grading-scale/75-questions/): percent and letter grade for every number wrong
+- [Grading scale for 100 questions](https://easygrader.site/grading-scale/100-questions/): percent and letter grade for every number wrong

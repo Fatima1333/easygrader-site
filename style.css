@@ -409,3 +409,9 @@ html.dark .fx-r{background:#1de9b6;color:#0b3c49}
 html.dark .tip .ic{background:#123845;color:#7fdcff}
 html.dark .chips a{color:#c8fff0;border-color:#1de9b6}
 html.dark .chips a:hover{color:#0b3c49}
+
+/* Author and update line under page titles */
+.hero .byline{margin:.5em 0 0;font-size:.85rem;color:#3f6b77}
+.hero .byline a{color:#0070d2}
+html.dark .hero .byline{color:#b8d4dc}
+@media print{.hero .byline{display:none}}
