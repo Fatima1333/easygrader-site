@@ -1,6 +1,6 @@
 # EasyGrader (easygrader.site)
 
-> EasyGrader is a free online Easy Grader (EZ Grader) for teachers. Enter the number of questions and the number wrong to get the percent and letter grade. It runs in the browser, needs no account, and never uploads scores. Built by Sheena. Contact: easygraderssite@gmail.com.
+> EasyGrader is a free online Easy Grader (EZ Grader) for teachers. Enter the number of questions and the number wrong to get the percent and letter grade. It runs in the browser, needs no account, and never uploads scores. Built by Fatima. Contact: easygraderssite@gmail.com.
 
 Key facts:
 - Test grade formula: percent = (questions - number wrong + bonus) / questions x 100. Example: 21 correct out of 25 = 84%, a B.
