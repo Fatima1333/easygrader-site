@@ -22,14 +22,20 @@ Key facts:
 
 ## Grading charts
 - [Grading scale for 5 questions](https://easygrader.site/grading-scale/5-questions/): percent and letter grade for every number wrong
+- [Grading scale for 8 questions](https://easygrader.site/grading-scale/8-questions/): percent and letter grade for every number wrong
 - [Grading scale for 10 questions](https://easygrader.site/grading-scale/10-questions/): percent and letter grade for every number wrong
+- [Grading scale for 12 questions](https://easygrader.site/grading-scale/12-questions/): percent and letter grade for every number wrong
 - [Grading scale for 15 questions](https://easygrader.site/grading-scale/15-questions/): percent and letter grade for every number wrong
+- [Grading scale for 16 questions](https://easygrader.site/grading-scale/16-questions/): percent and letter grade for every number wrong
+- [Grading scale for 18 questions](https://easygrader.site/grading-scale/18-questions/): percent and letter grade for every number wrong
 - [Grading scale for 20 questions](https://easygrader.site/grading-scale/20-questions/): percent and letter grade for every number wrong
+- [Grading scale for 24 questions](https://easygrader.site/grading-scale/24-questions/): percent and letter grade for every number wrong
 - [Grading scale for 25 questions](https://easygrader.site/grading-scale/25-questions/): percent and letter grade for every number wrong
 - [Grading scale for 30 questions](https://easygrader.site/grading-scale/30-questions/): percent and letter grade for every number wrong
 - [Grading scale for 35 questions](https://easygrader.site/grading-scale/35-questions/): percent and letter grade for every number wrong
 - [Grading scale for 40 questions](https://easygrader.site/grading-scale/40-questions/): percent and letter grade for every number wrong
 - [Grading scale for 45 questions](https://easygrader.site/grading-scale/45-questions/): percent and letter grade for every number wrong
 - [Grading scale for 50 questions](https://easygrader.site/grading-scale/50-questions/): percent and letter grade for every number wrong
+- [Grading scale for 60 questions](https://easygrader.site/grading-scale/60-questions/): percent and letter grade for every number wrong
 - [Grading scale for 75 questions](https://easygrader.site/grading-scale/75-questions/): percent and letter grade for every number wrong
 - [Grading scale for 100 questions](https://easygrader.site/grading-scale/100-questions/): percent and letter grade for every number wrong
