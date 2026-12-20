@@ -651,3 +651,9 @@ html.dark .rr .note{background:#22393a;color:#eee}
 html.dark .rr .formula,html.dark .rr code,html.dark .rr .msg{background:#262626;color:#eee}
 html.dark .rr .content .pills a,html.dark .rr aside .pills a{background:none;color:#f2f2f2;border-color:#f2f2f2}
 .rr .site-head{border-image:none}
+
+/* Author line at the bottom of each article */
+.content .byline{margin:2em 0 0;padding-top:.8em;border-top:1px solid rgba(0,0,0,.08);font-size:.85rem;color:var(--k2,#555)}
+.content .byline a{color:inherit;text-decoration:underline}
+html.dark .content .byline{border-top-color:rgba(255,255,255,.12);color:#b8b8b8}
+@media print{.content .byline{display:none}}
