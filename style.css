@@ -657,3 +657,6 @@ html.dark .rr .content .pills a,html.dark .rr aside .pills a{background:none;col
 .content .byline a{color:inherit;text-decoration:underline}
 html.dark .content .byline{border-top-color:rgba(255,255,255,.12);color:#b8b8b8}
 @media print{.content .byline{display:none}}
+
+/* Footer social links */
+.site-foot .social a{display:inline-block;white-space:nowrap;text-decoration:underline;text-underline-offset:3px;margin-right:10px}
