@@ -662,3 +662,5 @@ html.dark .content .byline{border-top-color:rgba(255,255,255,.12);color:#b8b8b8}
 .site-foot .social a{display:inline-block;white-space:nowrap;text-decoration:underline;text-underline-offset:3px;margin-right:10px}
 /* Two-column charts: keep the second half inside the card beside the sidebar */
 @media screen and (min-width:700px) and (max-width:1240px){.chart2{gap:10px}.chart2 table{font-size:.84rem}.chart2 th,.chart2 td{padding-left:5px;padding-right:5px}}
+/* Common scores table: scroll sideways on phones, mark the row a merged score page redirects to */
+.tscroll{overflow-x:auto}tr[id^=score-]{scroll-margin-top:90px}tr[id^=score-]:target td{background:var(--aqua,#d3f3f3);font-weight:700}

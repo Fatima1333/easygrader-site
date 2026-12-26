@@ -11,8 +11,8 @@
   RewriteRule ^(.*)$ https://easygrader.site/$1 [R=301,L]
   RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
   RewriteRule ^(.*/)?index\.html$ /$1 [R=301,L]
-  # Score pages that no longer exist go to their grading chart (301)
+  # Score pages that no longer exist go to their row on the grading chart (301)
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule ^grading-scale/([0-9]+)-questions/[0-9]+-out-of-[0-9]+/?$ /grading-scale/$1-questions/ [R=301,L]
+  RewriteRule ^grading-scale/([0-9]+)-questions/([0-9]+)-out-of-[0-9]+/?$ /grading-scale/$1-questions/#score-$2 [R=301,L,NE]
 </IfModule>
