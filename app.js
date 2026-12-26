@@ -2,7 +2,7 @@
 (function(){
 "use strict";
 var $=function(s,r){return (r||document).querySelector(s)};
-var LS=(function(){try{var t="__eg";localStorage.setItem(t,t);localStorage.removeItem(t);return localStorage}catch(e){var m={};return{getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]}}}})();
+var LS=(function(){try{var t="__eg";localStorage.setItem(t,t);localStorage.removeItem(t);return localStorage}catch(e){var m={};return{temp:true,getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]}}}})();
 var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 
 /* ---------- grading scales ---------- */
@@ -53,6 +53,20 @@ if(dm)dm.addEventListener("click",function(){var on=!document.documentElement.cl
 
 /* ---------- nav ---------- */
 var mb=$(".menu-btn");if(mb)mb.addEventListener("click",function(){var n=$(".nav");n.classList.toggle("open");mb.setAttribute("aria-expanded",n.classList.contains("open"))});
+
+/* ---------- home page on phones: long sections open with a tap ---------- */
+(function(){
+  if(!document.body.classList.contains("pg-home")||!window.matchMedia)return;
+  var mq=matchMedia("(max-width:640px)"),secs=$$(".hb:not(.hb-intro):not(.hb-open),.content .faq");
+  function apply(){secs.forEach(function(s){
+    var h=$("h2",s),b=$("button.fold-btn",h);
+    if(mq.matches&&!b){b=document.createElement("button");b.type="button";b.className="fold-btn";b.setAttribute("aria-expanded","false");
+      while(h.firstChild)b.appendChild(h.firstChild);h.appendChild(b);s.classList.add("fold");
+      b.addEventListener("click",function(){b.setAttribute("aria-expanded",s.classList.toggle("open")?"true":"false")})}
+    else if(!mq.matches&&b){while(b.firstChild)h.insertBefore(b.firstChild,b);h.removeChild(b);s.classList.remove("fold","open")}
+  })}
+  apply();if(mq.addEventListener)mq.addEventListener("change",apply);
+})();
 
 /* ---------- tools ---------- */
 var tools={};
@@ -132,11 +146,12 @@ tools.easygrader=function(root){
 
   /* save & next student */
   function saveStudent(name,msgEl,label){
-    var cur=num(w)||0;var lines=cin.value.replace(/\s+$/,"");var count=lines?lines.split(/\n/).length:0;
+    var cur=num(w)||0;var lines=cin.value.replace(/\s+$/,"");var count=classCount();
     var nm=(name||"").replace(/[\d.,;\t]+$/,"").trim()||(label+" "+(count+1));
+    undoClass=null;$("#ec-clear-msg",root).textContent="";
     cin.value=(lines?lines+"\n":"")+nm+" "+fmt(cur,2);
-    classCalc();var C=root._ctx,pc=C.pct(cur);
-    msgEl.textContent="Saved "+nm+": "+fmt(pc,C.D)+"% ("+letter(pc,C.key)+"). "+(count+1)+" saved so far in “Grade a whole class” below.";
+    var kept=keepClass();classCalc();var C=root._ctx,pc=C.pct(cur);
+    msgEl.textContent=(kept?"Saved ":"Added ")+nm+": "+fmt(pc,C.D)+"% ("+letter(pc,C.key)+"). "+(count+1)+(kept?" saved on this device, in “Grade a whole class” below.":" in “Grade a whole class” below. This browser can't keep the list, so download or copy it before you leave.");
     w.value=0;calc();
   }
   $("#eg-next-student",root).addEventListener("click",function(){var s=$("#eg-student",root);saveStudent(s.value,$("#eg-ns-msg",root),"Student");s.value="";w.focus();w.select&&w.select()});
@@ -185,9 +200,27 @@ tools.easygrader=function(root){
   setBig(LS.getItem("eg_big")==="1");
 
   /* whole class */
-  var cin=$("#eg-class-input",root);
+  var cin=$("#eg-class-input",root),curveEls=["#ec-curve","#ec-amt","#ec-cap"],undoClass=null,tapHelp=$("#eg-tap-msg",root).textContent;
+  function classCount(){return cin.value.split(/\n/).filter(function(l){return l.trim()}).length}
+  function curveState(){return [$("#ec-curve",root).value,$("#ec-amt",root).value,$("#ec-cap",root).checked]}
+  function setCurve(c){$("#ec-curve",root).value=c[0];$("#ec-amt",root).value=c[1];$("#ec-cap",root).checked=!!c[2]}
+  /* the class list stays in this browser (local storage) until the teacher clears it */
+  function keepClass(){try{if(cin.value.trim())LS.setItem("eg_class",JSON.stringify({list:cin.value,curve:curveState()}));else LS.removeItem("eg_class");return !LS.temp}catch(e){return false}}
+  function loadClass(){var c=null;try{c=JSON.parse(LS.getItem("eg_class")||"null")}catch(e){}
+    cin.value=c&&typeof c.list==="string"?c.list:"";setCurve(c&&c.curve&&c.curve.length===3?c.curve:["none","5",true])}
+  function clearBtn(){var b=$("#ec-clear",root);b.hidden=!undoClass&&!cin.value.trim();b.textContent=undoClass?"Undo clear":"Clear class list"}
+  loadClass();
+  if(classCount())$("#eg-ns-msg",root).textContent=classCount()+(classCount()===1?" student":" students")+" from last time still saved on this device, in “Grade a whole class” below.";
+  $("#ec-clear",root).addEventListener("click",function(){
+    if(undoClass){cin.value=undoClass[0];setCurve(undoClass[1]);undoClass=null}
+    else{undoClass=[cin.value,curveState()];cin.value="";setCurve(["none","5",true])}
+    $("#eg-ns-msg",root).textContent="";$("#eg-tap-msg",root).textContent=tapHelp;
+    $("#ec-clear-msg",root).textContent=undoClass?"Class list cleared from this device.":"Class list restored.";
+    keepClass();classCalc();
+  });
+  window.addEventListener("storage",function(e){if(e.key==="eg_class"){undoClass=null;loadClass();classCalc()}});
   function classCalc(){
-    if(!cin||!root._ctx)return;var C=root._ctx,list=[];
+    if(!cin||!root._ctx)return;clearBtn();var C=root._ctx,list=[];
     cin.value.split(/\n/).forEach(function(line){line=line.trim();if(!line)return;
       var m=line.match(/^(.*?)[\s,;\t]*(-?\d+(?:[.,]\d+)?)$/);if(!m)return;
       var wr=parseFloat(m[2].replace(",","."));if(isNaN(wr)||wr<0)return;wr=Math.min(wr,C.Q);
@@ -216,9 +249,10 @@ tools.easygrader=function(root){
     root._class=list;
   }
   function classTable(sep){var cv=(root._class||[]).some(function(x){return x.orig!=null});return ["Student","Wrong"].concat(cv?["Before curve","Curved"]:["Percent"]).concat(["Letter"]).join(sep)+"\n"+(root._class||[]).map(function(x,i){return [(x.name||"Student "+(i+1)).replace(/[,\t]/g," "),x.w].concat(cv?[fmt(x.orig,root._ctx.D),fmt(x.p,root._ctx.D)]:[fmt(x.p,root._ctx.D)]).concat([x.l]).join(sep)}).join("\n")}
-  cin.addEventListener("input",classCalc);
+  function classEdited(){undoClass=null;$("#ec-clear-msg",root).textContent="";keepClass();classCalc()}
+  cin.addEventListener("input",classEdited);
   $("#ec-curve",root).addEventListener("change",function(){var a=$("#ec-amt",root),m=this.value,v=num(a);if(m==="target"&&!(v>=40))a.value=75;if(m==="flat"&&!(v<=30))a.value=5});
-  ["#ec-curve","#ec-amt","#ec-cap"].forEach(function(id){$(id,root).addEventListener("input",classCalc);$(id,root).addEventListener("change",classCalc)});
+  curveEls.forEach(function(id){$(id,root).addEventListener("input",classEdited);$(id,root).addEventListener("change",classEdited)});
   $("#ec-copy",root).addEventListener("click",function(e){copyText(classTable("\t"),e.target)});
   $("#ec-csv",root).addEventListener("click",function(){download("class-grades.csv",classTable(","))});
   $("#eg-csv",root).addEventListener("click",function(){var t="Wrong,Correct,Percent,Letter\n"+root._rows.map(function(r){return r.join(",")}).join("\n");download("grading-chart-"+num(q)+"-questions.csv",t)});
