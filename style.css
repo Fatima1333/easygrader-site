@@ -1,3 +1,7 @@
+/* Brand font, served from this site. "PJS Fallback" is Arial/Roboto resized to match it, so text does not move when the font arrives. */
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:200 800;font-display:swap;src:url(/plus-jakarta-sans.woff2) format("woff2")}
+@font-face{font-family:"PJS Fallback";font-weight:400 500;src:local("Arial"),local("Roboto"),local("Liberation Sans");size-adjust:104.8%;ascent-override:99%;descent-override:21.2%;line-gap-override:0%}
+@font-face{font-family:"PJS Fallback";font-weight:600 800;src:local("Arial Bold"),local("Arial-BoldMT"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold");size-adjust:101%;ascent-override:102.8%;descent-override:22%;line-gap-override:0%}
 :root{
   --navy:#0b2545;--navy-2:#13315c;--navy-3:#1d4e89;--ink:#000;--muted:#333;
   --line:#d6dce6;--soft:#f3f6fb;--white:#fff;--ok:#0b6b3a;--warn:#9a3412;
@@ -419,7 +423,7 @@ html.dark .hero .byline{color:#b8d4dc}
 /* =========== Home redesign: ResearchRabbit-style palette only (black, white, soft pastels) =========== */
 .rr{--k:#121212;--k2:#555;--ln:#e4e4e4;--lav:#ebe7fb;--aqua:#d5f3f4;--grn:#dcf5df;--pch:#fde1d4;
   color:var(--k);background:linear-gradient(100deg,var(--lav) 0%,var(--aqua) 50%,var(--grn) 100%) fixed;
-  font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  font-family:"Plus Jakarta Sans","PJS Fallback",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 .rr input,.rr select,.rr button,.rr textarea{font-family:inherit}
 .rr a{color:var(--k);text-underline-offset:3px}.rr a:hover{color:#000}
 /* header */
